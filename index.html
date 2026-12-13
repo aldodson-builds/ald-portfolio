@@ -561,6 +561,37 @@
             .nav-links.active {
                 display: flex;
             }
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                row-gap: 10px;
+            }
+        }
+
+        /* Phones: keep logo, name, Main Hub and menu button on one row without overflowing */
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0 16px;
+            }
+            .logo {
+                font-size: 0.95rem;
+                gap: 8px;
+            }
+            .logo-mark {
+                width: 34px;
+                height: 34px;
+            }
+            .nav-right {
+                gap: 8px;
+            }
+            .nav-cta {
+                padding: 7px 12px;
+                font-size: 0.7rem;
+                white-space: nowrap;
+            }
+            .mobile-menu-btn {
+                padding: 6px 10px;
+            }
         }
     </style>
 </head>
