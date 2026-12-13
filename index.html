@@ -4,7 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Akeem Dodson | Creative Director, Systems Engineer & Logistics Strategist</title>
-    <link rel="stylesheet" href="/resources/styles.css">
+    <meta name="description" content="Portfolio of A L Dodson — Creative Director, Full-Stack Systems Developer, and Supply Chain Strategist bridging North American engineering with Caribbean markets.">
+
+    <!-- Open Graph / Social Share Preview Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://portfolio.akeemdodson.com/">
+    <meta property="og:title" content="A L Dodson | Systems Engineering & Logistics Strategy">
+    <meta property="og:description" content="Architecting digital logistics infrastructure, web systems, and brand strategies across international markets and Guyana.">
+    <meta property="og:image" content="https://portfolio.akeemdodson.com/resources/images/ald_hero_img.jpg">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A L Dodson | Systems Engineering & Logistics Strategy">
+    <meta name="twitter:description" content="Architecting digital logistics infrastructure, web systems, and brand strategies across international markets and Guyana.">
+
+    <!-- Custom AD Monogram Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%236366f1' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter, Arial, sans-serif' font-weight='900' font-style='italic' font-size='26'%3EAD%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="resources/styles.css">
     <!-- Importing modern typography -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     
@@ -25,6 +42,10 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -81,6 +102,12 @@
             margin-right: 6px;
         }
 
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
         .nav-links {
             list-style: none;
             display: flex;
@@ -105,8 +132,13 @@
             border: 1px solid var(--border-color);
             padding: 8px 18px;
             border-radius: 50px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
             color: var(--text-main) !important;
             transition: all 0.3s ease !important;
+            white-space: nowrap;
         }
 
         .nav-cta:hover {
@@ -114,9 +146,20 @@
             background-color: var(--accent-muted);
         }
 
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
         /* --- HERO SECTION --- */
         .hero {
-            padding: 200px 0 100px 0;
+            padding: 180px 0 100px 0;
             min-height: 82vh;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -189,6 +232,7 @@
         /* --- IMAGES --- */
         .profile-img {
             width: 420px;
+            max-width: 100%;
             height: 600px;
             border-radius: 60%;
             align-self: center;
@@ -335,7 +379,7 @@
             border: 1px solid var(--border-color);
             border-radius: 16px;
             padding: 44px;
-            margin-top: 40px;
+            margin-top: 0;
             display: flex;
             gap: 36px;
             align-items: center;
@@ -370,6 +414,11 @@
             font-size: 0.9rem;
             border-bottom: 1px solid var(--accent);
             padding-bottom: 2px;
+            transition: color 0.2s ease;
+        }
+
+        .heritage-link:hover {
+            color: var(--accent);
         }
 
         /* --- CONTACT & FOOTER --- */
@@ -402,6 +451,7 @@
             font-weight: 700;
             display: inline-block;
             margin-bottom: 28px;
+            word-break: break-all;
         }
 
         .contact-actions {
@@ -439,9 +489,30 @@
             color: var(--text-muted);
         }
 
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .footer-links a {
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2px;
+            transition: border-color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            border-color: var(--accent);
+        }
+
         @media (max-width: 768px) {
             .hero h1 {
                 font-size: 3.2rem;
+            }
+            .profile-img {
+                width: 280px;
+                height: 400px;
             }
             .grid-2 {
                 grid-template-columns: 1fr;
@@ -454,8 +525,24 @@
             .contact-box h2 {
                 font-size: 2.4rem;
             }
+            .mobile-menu-btn {
+                display: inline-block;
+            }
             .nav-links {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(9, 9, 11, 0.98);
+                border-bottom: 1px solid var(--border-color);
+                flex-direction: column;
+                padding: 24px;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            .nav-links.active {
+                display: flex;
             }
         }
     </style>
@@ -465,16 +552,19 @@
     <!-- Navigation Bar -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="logo">
+            <a href="#" class="logo">
                 <span class="logo-accent">AD</span> A L DODSON
+            </a>
+            <div class="nav-right">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#leadership">Foundation</a></li>
+                    <li><a href="#projects">Logistics & Systems</a></li>
+                    <li><a href="#expertise">Engineering</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="https://akeemdodson.com" class="nav-cta" target="_blank" rel="noopener noreferrer">Main Hub &rarr;</a>
+                <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle Navigation">&#9776;</button>
             </div>
-            <ul class="nav-links">
-                <li><a href="#expertise">Engineering</a></li>
-                <li><a href="#projects">Logistics & Systems</a></li>
-                <li><a href="#leadership">Foundation</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="https://akeemdodson.com" class="nav-cta" target="_blank" rel="noopener noreferrer">Main Hub &rarr;</a></li>
-            </ul>
         </div>
     </nav>
 
@@ -503,7 +593,7 @@
                 <h2 class="section-title">Leadership & Discipline</h2>
                 <p class="section-subtitle">Principles forged on the international pitch applied directly to digital architecture and operational execution.</p>
             </div>
-            <div class="heritage-card" style="margin-top: 0;">
+            <div class="heritage-card">
                 <div class="heritage-content">
                     <div class="heritage-tag">Athletic Heritage</div>
                     <h3>International Athletic Discipline</h3>
@@ -604,9 +694,9 @@
             <div class="contact-box">
                 <h2>Let's Build.</h2>
                 <p>Available for web engineering, supply chain systems consultation, and digital infrastructure projects.</p>
-                <a href="mailto:hello@akeemdodson.com" class="email-link">hello@akeemdodson.com</a>
+                <a href="mailto:contact@akeemdodson.com" class="email-link">contact@akeemdodson.com</a>
                 <div class="contact-actions">
-                    <a href="mailto:hello@akeemdodson.com" class="btn">Initiate Project</a>
+                    <a href="mailto:contact@akeemdodson.com" class="btn">Initiate Project</a>
                     <a href="https://akeemdodson.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Main Hub (akeemdodson.com)</a>
                 </div>
             </div>
@@ -617,9 +707,28 @@
     <footer>
         <div class="container footer-content">
             <div class="footer-logo">AKEEM <span>DODSON</span></div>
+            <div class="footer-links">
+                <a href="https://akeemdodson.com" target="_blank" rel="noopener noreferrer">akeemdodson.com</a>
+                <a href="mailto:contact@akeemdodson.com">contact@akeemdodson.com</a>
+            </div>
             <p>&copy; 2026 Akeem Dodson. All rights reserved. Engineering, Logistics & Digital Strategy.</p>
         </div>
     </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
 
 </body>
 </html>
