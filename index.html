@@ -20,8 +20,10 @@
 
     <link rel="canonical" href="https://portfolio.akeemdodson.com/">
     
-    <!-- Custom AD Monogram Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%236366f1' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter, Arial, sans-serif' font-weight='900' font-style='italic' font-size='26'%3EAD%3C/text%3E%3C/svg%3E">
+    <!-- Favicon: More Than A Cricketer logo (from Canva) -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="resources/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="resources/images/apple-touch-icon.png">
 
     <link rel="stylesheet" href="resources/styles.css">
     <!-- Importing modern typography -->
@@ -93,15 +95,20 @@
             font-weight: 900;
             font-size: 1.15rem;
             letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .logo-accent {
-            background-color: white;
-            color: black;
-            padding: 2px 7px;
-            border-radius: 4px;
-            font-style: italic;
-            margin-right: 6px;
+        .logo-mark {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-mark {
+            transform: rotate(-8deg) scale(1.06);
         }
 
         .nav-right {
@@ -484,6 +491,14 @@
             font-weight: 900;
             font-size: 1.2rem;
             color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo img {
+            width: 56px;
+            height: 56px;
         }
 
         .footer-logo span {
@@ -555,7 +570,7 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="#" class="logo">
-                <span class="logo-accent">AD</span> A L DODSON
+                <img src="resources/images/mtac-logo-160.png" class="logo-mark" width="44" height="44" alt="More Than A Cricketer logo"> A L DODSON
             </a>
             <div class="nav-right">
                 <ul class="nav-links" id="navLinks">
@@ -708,7 +723,7 @@
     <!-- Footer -->
     <footer>
         <div class="container footer-content">
-            <div class="footer-logo">AKEEM <span>DODSON</span></div>
+            <div class="footer-logo"><img src="resources/images/mtac-logo-160.png" width="56" height="56" alt="" loading="lazy">AKEEM&nbsp;<span>DODSON</span></div>
             <div class="footer-links">
                 <a href="https://akeemdodson.com" target="_blank" rel="noopener noreferrer">akeemdodson.com</a>
                 <a href="mailto:contact@akeemdodson.com">contact@akeemdodson.com</a>
